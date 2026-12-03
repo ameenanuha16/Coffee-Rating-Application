@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Rating App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>☕ Coffee Lovers</h1>
+        <p class="subtitle">Rate your favourite coffee and share your taste!</p>
+
+        <div class="rating-box">
+            <h2>Rate Your Coffee</h2>
+
+            <form method="POST">
+                <label for="coffee">Choose your coffee</label>
+
+                <select name="coffee" id="coffee" required>
+                    {% for coffee in coffees %}
+                    <option value="{{ coffee }}">{{ coffee }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="rating">Give your rating</label>
+
+                <select name="rating" id="rating" required>
+                    <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                    <option value="4">⭐⭐⭐⭐ Very Good</option>
+                    <option value="3">⭐⭐⭐ Good</option>
+                    <option value="2">⭐⭐ Fair</option>
+                    <option value="1">⭐ Needs Improvement</option>
+                </select>
+
+                <button type="submit">Submit Your Vote</button>
+            </form>
+        </div>
+
+        <div class="results">
+            <h2>☕ Coffee Ratings</h2>
+
+            {% for coffee in coffees %}
+            <div class="coffee-card">
+                <h3>{{ coffee }}</h3>
+
+                <p class="stars">
+                    {% for star in range(1, 6) %}
+                        {% if star <= results[coffee].average|round(0, 'floor') %}
+                            ★
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    {% endfor %}
+                </p>
+
+                <p>Average Rating: {{ results[coffee].average }} / 5</p>
+                <p>Total Votes: {{ results[coffee].count }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <footer>
+            Made with ❤️ for Coffee Lovers
+        </footer>
+    </div>
+
+</body>
+</html>
