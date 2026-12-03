@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 40px 15px;
+    background: linear-gradient(135deg, #2b1710, #573322, #9b6747);
+    background-size: 200% 200%;
+    animation: backgroundMove 10s ease infinite;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    background: #fff9f0;
+    border-radius: 25px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: appear 0.8s ease;
+}
+
+h1 {
+    color: #54301e;
+    text-align: center;
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.subtitle {
+    text-align: center;
+    color: #98745e;
+    margin: 10px 0 30px;
+}
+
+.rating-box {
+    background: #f1e3d4;
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 35px;
+}
+
+h2 {
+    color: #593521;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    color: #65452f;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d6bba5;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    background: white;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(120deg, #613b26, #a16a43);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(70,40,20,0.25);
+}
+
+.results h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.coffee-card {
+    background: white;
+    border: 1px solid #ead9c7;
+    padding: 22px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.coffee-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(70,40,20,0.1);
+}
+
+.coffee-card h3 {
+    color: #633d28;
+    margin-bottom: 8px;
+}
+
+.coffee-card p {
+    color: #806b5c;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.stars {
+    color: #d69a28 !important;
+    font-size: 22px !important;
+    letter-spacing: 3px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #98745e;
+    font-size: 13px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes backgroundMove {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@media(max-width: 600px) {
+    .container {
+        padding: 22px 16px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .rating-box {
+        padding: 20px;
+    }
+}
