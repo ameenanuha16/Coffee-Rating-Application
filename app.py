@@ -1,10 +1,14 @@
 from flask import Flask, render_template, request, redirect, url_for
 import sqlite3
+import os
 
 app = Flask(__name__)
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(BASE_DIR, "coffee.db")
+
 def create_database():
-    conn = sqlite3.connect("coffee.db")
+    conn = sqlite3.connect(DB_PATH)
     conn.execute("""
         CREATE TABLE IF NOT EXISTS votes (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -14,6 +18,8 @@ def create_database():
     """)
     conn.commit()
     conn.close()
+
+create_database()
 
 coffees = [
     "Cappuccino",
@@ -30,7 +36,7 @@ def home():
         rating = request.form.get("rating", type=int)
 
         if coffee in coffees and rating in range(1, 6):
-            conn = sqlite3.connect("coffee.db")
+            conn = sqlite3.connect(DB_PATH)
             conn.execute(
                 "INSERT INTO votes (coffee, rating) VALUES (?, ?)",
                 (coffee, rating)
@@ -40,7 +46,7 @@ def home():
 
         return redirect(url_for("home"))
 
-    conn = sqlite3.connect("coffee.db")
+    conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
 
     results = {}
@@ -64,8 +70,6 @@ def home():
         coffees=coffees,
         results=results
     )
-    create_database()
 
 if __name__ == "__main__":
     app.run(debug=True)
-
